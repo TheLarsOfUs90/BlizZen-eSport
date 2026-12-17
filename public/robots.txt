@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://blizzen-esport.de/
+Sitemap: https://blizzen-esport.de/sitemap.xml

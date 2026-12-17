@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { PageMeta } from "@/components/page-meta";
 import { SiteShell } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
 import { usePrefs } from "@/lib/prefs";
@@ -6,6 +7,8 @@ import { usePrefs } from "@/lib/prefs";
 export function AppNotFound() {
   const { t } = usePrefs();
   return (
+    <>
+    <PageMeta title={t.notFound.title} />
     <SiteShell>
       <div className="mx-auto max-w-[1440px] px-4 py-24 sm:px-6 lg:px-10">
         <p className="kicker">404</p>
@@ -16,5 +19,6 @@ export function AppNotFound() {
         </Button>
       </div>
     </SiteShell>
+    </>
   );
 }

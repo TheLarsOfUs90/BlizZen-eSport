@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero } from "@/components/page-hero";
+import { PageMeta } from "@/components/page-meta";
 import { SiteShell } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
 import { usePrefs } from "@/lib/prefs";
@@ -10,6 +11,8 @@ function PartnersPage() {
   const { t } = usePrefs();
 
   return (
+    <>
+    <PageMeta title={t.partners.title} path="/about/partners" />
     <SiteShell>
       <PageHero kicker={t.partners.kicker} title={t.partners.title} dek={t.partners.dek} />
       <section className="border-t border-edge">
@@ -32,5 +35,6 @@ function PartnersPage() {
         </div>
       </section>
     </SiteShell>
+    </>
   );
 }

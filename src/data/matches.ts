@@ -23,6 +23,9 @@ export type ClubMatch = {
   opponentHref?: string;
   casters?: { name: L10n; href: string }[];
   score?: { us: number; them: number };
+  repeat?: "weekly";
+  weekday?: number;
+  time?: string;
 };
 
 function asL10n(value: unknown, max = 120): L10n | undefined {
@@ -83,6 +86,18 @@ function asMatch(raw: unknown): ClubMatch | undefined {
   const moreHref = httpsUrl(rec.moreHref);
   const opponentHref = httpsUrl(rec.opponentHref);
   const casters = asCasters(rec.casters);
+  let repeat: ClubMatch["repeat"];
+  let weekday: number | undefined;
+  let time: string | undefined;
+  if (rec.repeat === "weekly") {
+    const day = typeof rec.weekday === "number" ? rec.weekday : Number(rec.weekday);
+    const clock = typeof rec.time === "string" ? rec.time.trim() : "";
+    if (Number.isInteger(day) && day >= 1 && day <= 7 && /^([01]\d|2[0-3]):[0-5]\d$/.test(clock)) {
+      repeat = "weekly";
+      weekday = day;
+      time = clock;
+    }
+  }
   const scoreRaw = rec.score;
   let score: ClubMatch["score"];
   if (scoreRaw && typeof scoreRaw === "object") {
@@ -107,6 +122,9 @@ function asMatch(raw: unknown): ClubMatch | undefined {
     opponentHref,
     casters: casters.length > 0 ? casters : undefined,
     score,
+    repeat,
+    weekday,
+    time,
   };
 }
 

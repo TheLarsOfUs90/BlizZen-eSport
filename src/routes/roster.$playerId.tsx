@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
+import { PageMeta } from "@/components/page-meta";
 import { SiteShell } from "@/components/site-shell";
 import { SocialLinks } from "@/components/social-links";
 import { PlayerStats } from "@/components/player-stats";
@@ -18,6 +19,8 @@ function PlayerPage() {
   if (!player) throw notFound();
 
   return (
+    <>
+    <PageMeta title={player.ign} path={`/roster/${player.id}`} />
     <SiteShell>
       <article className="mx-auto grid max-w-[1440px] gap-0 lg:grid-cols-12">
         <div className="relative aspect-square bg-panel lg:col-span-5 lg:aspect-auto lg:min-h-[calc(100dvh-4rem)]">
@@ -53,5 +56,6 @@ function PlayerPage() {
         </div>
       </article>
     </SiteShell>
+    </>
   );
 }

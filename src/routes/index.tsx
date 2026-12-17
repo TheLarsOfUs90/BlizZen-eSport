@@ -1,18 +1,23 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
+import { AchievementCard } from "@/components/achievement-card";
 import { CountUp } from "@/components/count-up";
 import { GamesMarquee } from "@/components/games-marquee";
+import { PageMeta } from "@/components/page-meta";
 import { RosterMarquee } from "@/components/roster-marquee";
 import { SectionKicker } from "@/components/section-kicker";
 import { SiteShell } from "@/components/site-shell";
 import { SocialLinks } from "@/components/social-links";
 import { Button } from "@/components/ui/button";
 import { ExternalLink } from "@/components/external-link";
+import { allAchievements } from "@/data/achievements";
 import { org } from "@/data/org";
-import { featuredPlayers, type Player } from "@/data/roster";
+import { featuredPlayers, getGame, type Player } from "@/data/roster";
+import { formatSlot, nextSlot } from "@/data/schedule";
 import { usePrefs, tx } from "@/lib/prefs";
 import { asset } from "@/lib/asset";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({ component: Home });
 
@@ -21,6 +26,8 @@ function Home() {
   const faces = featuredPlayers();
 
   return (
+    <>
+    <PageMeta title={t.home.h1} path="/" />
     <SiteShell>
       <Hero />
 
@@ -31,6 +38,8 @@ function Home() {
           <Stat text={org.hq} label={t.home.statHq} />
         </div>
       </section>
+
+      <Pulse />
 
       <section>
         <div className="mx-auto flex max-w-[1440px] flex-col gap-6 px-4 py-16 sm:flex-row sm:items-end sm:justify-between sm:px-6 sm:py-20 lg:px-10">
@@ -86,6 +95,58 @@ function Home() {
         </div>
       </section>
     </SiteShell>
+    </>
+  );
+}
+
+function Pulse() {
+  const { t, locale } = usePrefs();
+  const next = nextSlot();
+  const latest = allAchievements()[0];
+  if (!next && !latest) return null;
+  const game = next ? getGame(next.match.gameId) : undefined;
+  const when = next?.at && next.match.time ? formatSlot(next.at, locale, next.match.time) : next ? tx(next.match.when, locale) : "";
+
+  return (
+    <section className="border-b border-edge">
+      <div className={cn("mx-auto grid max-w-[1440px]", next && latest ? "lg:grid-cols-2" : "")}>
+        {next ? (
+          <div className="px-4 py-12 sm:px-8 sm:py-16 lg:px-10">
+            <p className="kicker">{t.home.nextKicker}</p>
+            {next.weekly ? <p className="mt-4 text-sm text-mist">{t.home.nextWeekly}</p> : null}
+            <h2 className="display mt-3 text-4xl sm:text-5xl" suppressHydrationWarning>
+              {when}
+            </h2>
+            <p className="mt-4 text-lg text-fog">
+              {next.match.kind === "event" ? tx(next.match.event, locale) : `${org.short} vs ${tx(next.match.opponent, locale)}`}
+            </p>
+            <p className="mt-2 text-sm text-mist">
+              {game ? tx(game.name, locale) : next.match.gameId}
+              {" · "}
+              {next.match.kind === "event" ? tx(next.match.opponent, locale) : tx(next.match.event, locale)}
+            </p>
+            <Button asChild variant="ghost" className="mt-8">
+              <Link to="/matches">
+                {t.home.nextCta} <ArrowRight className="size-4" />
+              </Link>
+            </Button>
+          </div>
+        ) : null}
+        {latest ? (
+          <div className={cn("border-edge px-4 py-12 sm:px-8 sm:py-16 lg:px-10", next ? "border-t lg:border-t-0 lg:border-l" : "")}>
+            <p className="kicker">{t.home.latestKicker}</p>
+            <div className="mt-6">
+              <AchievementCard item={latest} />
+            </div>
+            <Button asChild variant="ghost" className="mt-6">
+              <Link to="/achievements">
+                {t.home.latestCta} <ArrowRight className="size-4" />
+              </Link>
+            </Button>
+          </div>
+        ) : null}
+      </div>
+    </section>
   );
 }
 

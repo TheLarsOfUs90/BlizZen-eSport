@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/page-hero";
+import { PageMeta } from "@/components/page-meta";
 import { SiteShell } from "@/components/site-shell";
 import { brandColors, brandLogos } from "@/data/brand";
 import { fillCols, isOrphan, orphanCard, orphanSlot } from "@/lib/fill-grid";
@@ -13,6 +14,8 @@ function BrandPage() {
   const { t, locale } = usePrefs();
 
   return (
+    <>
+    <PageMeta title={t.brand.title} path="/about/brand" />
     <SiteShell>
       <PageHero kicker={t.brand.kicker} title={t.brand.title} dek={t.brand.dek} />
 
@@ -107,5 +110,6 @@ function BrandPage() {
         </div>
       </section>
     </SiteShell>
+    </>
   );
 }

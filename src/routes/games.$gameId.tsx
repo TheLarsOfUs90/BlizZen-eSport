@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
+import { PageMeta } from "@/components/page-meta";
 import { SiteShell } from "@/components/site-shell";
 import { AchievementCard } from "@/components/achievement-card";
 import { LineupTile } from "@/components/lineup-tile";
@@ -27,6 +28,8 @@ function GamePage() {
   const status = game.soon ? t.games.soon : count > 0 ? format : t.games.open;
 
   return (
+    <>
+    <PageMeta title={tx(game.name, locale)} path={`/games/${game.id}`} />
     <SiteShell>
       <section className="relative min-h-[42vh] overflow-hidden border-b border-edge sm:min-h-[52vh]">
         {game.cover ? (
@@ -91,5 +94,6 @@ function GamePage() {
         </div>
       </section>
     </SiteShell>
+    </>
   );
 }

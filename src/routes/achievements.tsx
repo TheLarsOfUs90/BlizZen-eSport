@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/page-hero";
+import { PageMeta } from "@/components/page-meta";
 import { SiteShell } from "@/components/site-shell";
 import { AchievementCard } from "@/components/achievement-card";
 import { allAchievements } from "@/data/achievements";
@@ -12,6 +13,8 @@ function AchievementsPage() {
   const items = allAchievements();
 
   return (
+    <>
+    <PageMeta title={t.achievementsPage.title} path="/achievements" />
     <SiteShell>
       <PageHero kicker={t.achievementsPage.kicker} title={t.achievementsPage.title} dek={t.achievementsPage.dek} />
       <section className="border-t border-edge">
@@ -33,5 +36,6 @@ function AchievementsPage() {
         </div>
       </section>
     </SiteShell>
+    </>
   );
 }

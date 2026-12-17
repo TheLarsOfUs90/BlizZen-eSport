@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PlayerCard, memberCols } from "@/components/player-card";
 import { isOrphan, orphanCard, orphanSlot } from "@/lib/fill-grid";
+import { PageMeta } from "@/components/page-meta";
 import { SiteShell } from "@/components/site-shell";
 import { SocialLinks } from "@/components/social-links";
 import { Button } from "@/components/ui/button";
@@ -17,6 +18,8 @@ function RosterPage() {
   const count = players.length;
 
   return (
+    <>
+    <PageMeta title={t.roster.title} path="/roster" />
     <SiteShell>
       <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 sm:py-20 lg:px-10">
         <p className="kicker">{t.roster.kicker}</p>
@@ -48,5 +51,6 @@ function RosterPage() {
         <SocialLinks />
       </div>
     </SiteShell>
+    </>
   );
 }

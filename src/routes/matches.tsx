@@ -5,8 +5,10 @@ import { SiteShell } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
 import { ExternalLink } from "@/components/external-link";
 import { org } from "@/data/org";
-import { matchesByGame, type ClubMatch, type MatchStatus } from "@/data/matches";
+import { type MatchStatus } from "@/data/matches";
+import { formatSlot, slotsByGame, type Slot } from "@/data/schedule";
 import { getGame } from "@/data/roster";
+import { PageMeta } from "@/components/page-meta";
 import { usePrefs, tx } from "@/lib/prefs";
 import { asset } from "@/lib/asset";
 import { cn } from "@/lib/utils";
@@ -15,14 +17,16 @@ export const Route = createFileRoute("/matches")({ component: MatchesPage });
 
 function MatchesPage() {
   const { t, locale } = usePrefs();
-  const [tab, setTab] = useState<MatchStatus>("upcoming");
-  const tabs: { id: MatchStatus; label: string }[] = [
+  const [tab, setTab] = useState<Exclude<MatchStatus, "live">>("upcoming");
+  const tabs: { id: Exclude<MatchStatus, "live">; label: string }[] = [
     { id: "upcoming", label: t.matches.upcoming },
     { id: "past", label: t.matches.past },
   ];
-  const groups = matchesByGame(tab);
+  const groups = slotsByGame(tab);
 
   return (
+    <>
+    <PageMeta title={t.matches.title} path="/matches" />
     <SiteShell>
       <PageHero kicker={t.matches.kicker} title={t.matches.title} dek={t.matches.dek} />
       <section className="border-t border-edge">
@@ -56,11 +60,11 @@ function MatchesPage() {
             <div className="mt-10 space-y-16">
               {groups.map((group) => {
                 const game = getGame(group.gameId);
-                const image = group.rows.find((row) => row.image)?.image;
-                const note = group.rows.find((row) => row.note)?.note;
-                const info = group.rows.find((row) => row.info)?.info;
-                const casters = group.rows.find((row) => row.casters?.length)?.casters;
-                const moreRow = group.rows.find((row) => row.more && row.moreHref);
+                const image = group.rows.find((row) => row.match.image)?.match.image;
+                const note = group.rows.find((row) => row.match.note)?.match.note;
+                const info = group.rows.find((row) => row.match.info)?.match.info;
+                const casters = group.rows.find((row) => row.match.casters?.length)?.match.casters;
+                const moreRow = group.rows.find((row) => row.match.more && row.match.moreHref)?.match;
                 return (
                   <section key={group.gameId}>
                     {image ? (
@@ -97,8 +101,8 @@ function MatchesPage() {
                       ) : null}
                     </div>
                     <ol className="mt-8 divide-y divide-edge border-y border-edge">
-                      {group.rows.map((match) => (
-                        <MatchRow key={match.id} match={match} />
+                      {group.rows.map((slot) => (
+                        <MatchRow key={slot.match.id} slot={slot} phase={tab} />
                       ))}
                     </ol>
                     {moreRow?.more && moreRow.moreHref ? (
@@ -114,6 +118,7 @@ function MatchesPage() {
         </div>
       </section>
     </SiteShell>
+    </>
   );
 }
 
@@ -126,20 +131,30 @@ function HostLink({ name, href }: { name: string; href?: string }) {
   );
 }
 
-function MatchRow({ match }: { match: ClubMatch }) {
-  const { locale } = usePrefs();
+function whenLabel(slot: Slot, locale: "de" | "en") {
+  if (slot.at && slot.match.time) return formatSlot(slot.at, locale, slot.match.time);
+  return tx(slot.match.when, locale);
+}
+
+function MatchRow({ slot, phase }: { slot: Slot; phase: Exclude<MatchStatus, "live"> }) {
+  const { locale, t } = usePrefs();
+  const match = slot.match;
+  const weekly = slot.weekly ? (phase === "past" ? t.matches.weeklyPast : t.matches.weekly) : "";
   return (
     <li className="grid gap-3 py-6 sm:grid-cols-12 sm:items-center">
-      <p className="kicker sm:col-span-3">{tx(match.when, locale)}</p>
-      <p className="display text-2xl sm:col-span-5">
+      <p className="kicker sm:col-span-4">
+        {weekly ? <span className="mb-1 block">{weekly}</span> : null}
+        <span suppressHydrationWarning>{whenLabel(slot, locale)}</span>
+      </p>
+      <p className="display text-2xl sm:col-span-4">
         {match.kind === "event" ? tx(match.event, locale) : `${org.short} vs ${tx(match.opponent, locale)}`}
       </p>
-      <p className={cn("text-sm text-mist", match.kind === "match" ? "sm:col-span-3" : "sm:col-span-4")}>
+      <p className={cn("text-sm text-mist", phase === "past" ? "sm:col-span-2" : "sm:col-span-4")}>
         {match.kind === "event" ? tx(match.opponent, locale) : tx(match.event, locale)}
       </p>
-      {match.kind === "match" ? (
-        <p className="font-mono text-sm sm:col-span-1 sm:text-right">
-          {match.score ? `${match.score.us}–${match.score.them}` : "—"}
+      {phase === "past" ? (
+        <p className="font-mono text-sm sm:col-span-2 sm:text-right">
+          {match.score ? `${match.score.us}–${match.score.them}` : t.matches.held}
         </p>
       ) : null}
     </li>

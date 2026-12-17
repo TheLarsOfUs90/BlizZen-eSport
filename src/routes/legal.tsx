@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/page-hero";
+import { PageMeta } from "@/components/page-meta";
 import { SiteShell } from "@/components/site-shell";
 import { SocialLinks } from "@/components/social-links";
 import { Button } from "@/components/ui/button";
@@ -12,6 +13,8 @@ export const Route = createFileRoute("/legal")({ component: LegalPage });
 function LegalPage() {
   const { t } = usePrefs();
   return (
+    <>
+    <PageMeta title={t.legal.title} path="/legal" />
     <SiteShell>
       <PageHero kicker={t.legal.kicker} title={t.legal.title} dek={t.legal.dek} />
       <section className="mx-auto max-w-[1440px] space-y-4 border-t border-edge px-4 py-16 text-base leading-relaxed text-mist sm:px-6 lg:px-10">
@@ -52,5 +55,6 @@ function LegalPage() {
         <SocialLinks className="mt-4" />
       </section>
     </SiteShell>
+    </>
   );
 }
