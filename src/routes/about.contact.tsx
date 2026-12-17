@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/page-hero";
+import { PageMeta } from "@/components/page-meta";
 import { SiteShell } from "@/components/site-shell";
 import { SocialLinks } from "@/components/social-links";
 import { Button } from "@/components/ui/button";
@@ -13,6 +14,8 @@ function ContactPage() {
   const { t } = usePrefs();
 
   return (
+    <>
+    <PageMeta title={t.contact.title} path="/about/contact" />
     <SiteShell>
       <PageHero kicker={t.contact.kicker} title={t.contact.title} dek={t.contact.dek} />
       <section className="border-t border-edge">
@@ -56,5 +59,6 @@ function ContactPage() {
         </div>
       </section>
     </SiteShell>
+    </>
   );
 }

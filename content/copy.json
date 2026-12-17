@@ -44,6 +44,11 @@
       "rosterH": "Das Team.",
       "rosterP": "Locker daddeln, blitzend rein!",
       "rosterCta": "Zum Team",
+      "nextKicker": "Nächster Termin",
+      "nextWeekly": "Jede Woche",
+      "nextCta": "Alle Termine",
+      "latestKicker": "Letzter Erfolg",
+      "latestCta": "Alle Erfolge",
       "endKicker": "BlizZen",
       "endH": "Weiter geht’s im Discord.",
       "endP": "Scrims, Chill, Memes."
@@ -169,9 +174,12 @@
     "matches": {
       "kicker": "Team",
       "title": "Alle Matches.",
-      "dek": "Anstehend und vorbei. Sobald wir antreten, steht das Ergebnis hier.",
+      "dek": "Wöchentliche Abende mit dem nächsten Datum. Vergangen zeigt den letzten Slot. Ergebnisse tragen wir ein, sobald wir sie haben.",
       "upcoming": "Anstehend",
       "past": "Vergangen",
+      "weekly": "Jede Woche",
+      "weeklyPast": "Letzter Slot",
+      "held": "Kein Ergebnis",
       "empty": "Noch keine Matches.",
       "emptyP": "Kein Kalender, kein Spoiler — wir tragen ein, sobald was ansteht."
     },
@@ -261,6 +269,11 @@
       "rosterH": "The team.",
       "rosterP": "Chill and game — then strike like lightning",
       "rosterCta": "Meet the team",
+      "nextKicker": "Next date",
+      "nextWeekly": "Every week",
+      "nextCta": "All dates",
+      "latestKicker": "Latest achievement",
+      "latestCta": "All achievements",
       "endKicker": "BlizZen",
       "endH": "Continues on Discord.",
       "endP": "Scrims, easy nights, memes."
@@ -386,9 +399,12 @@
     "matches": {
       "kicker": "Team",
       "title": "All matches.",
-      "dek": "Upcoming and past. Results land here once we play.",
+      "dek": "Weekly nights with the next date. Past shows the last slot. We add scores once we have them.",
       "upcoming": "Upcoming",
       "past": "Past",
+      "weekly": "Every week",
+      "weeklyPast": "Last slot",
+      "held": "No result",
       "empty": "No matches yet.",
       "emptyP": "No calendar, no spoilers — we log it when something is on."
     },

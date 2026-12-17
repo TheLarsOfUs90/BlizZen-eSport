@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero } from "@/components/page-hero";
+import { PageMeta } from "@/components/page-meta";
 import { SiteShell } from "@/components/site-shell";
 import { brandLogos } from "@/data/brand";
 import { titles } from "@/data/roster";
@@ -19,6 +20,8 @@ function MediaPage() {
   const { t, locale } = usePrefs();
 
   return (
+    <>
+    <PageMeta title={t.media.title} path="/about/media" />
     <SiteShell>
       <PageHero kicker={t.media.kicker} title={t.media.title} dek={t.media.dek} />
 
@@ -106,5 +109,6 @@ function MediaPage() {
         </div>
       </section>
     </SiteShell>
+    </>
   );
 }

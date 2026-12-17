@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/page-hero";
+import { PageMeta } from "@/components/page-meta";
 import { SiteShell } from "@/components/site-shell";
 import { LangSwitch, ThemeSwitch } from "@/components/pref-switch";
 import { usePrefs } from "@/lib/prefs";
@@ -10,6 +11,8 @@ function SettingsPage() {
   const { t } = usePrefs();
 
   return (
+    <>
+    <PageMeta title={t.settings.title} path="/settings" />
     <SiteShell>
       <PageHero kicker={t.settings.kicker} title={t.settings.title} dek={t.settings.dek} />
       <section className="border-t border-edge">
@@ -29,5 +32,6 @@ function SettingsPage() {
         </div>
       </section>
     </SiteShell>
+    </>
   );
 }

@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero } from "@/components/page-hero";
+import { PageMeta } from "@/components/page-meta";
 import { SiteShell } from "@/components/site-shell";
 import { SocialLinks } from "@/components/social-links";
 import { Button } from "@/components/ui/button";
@@ -22,6 +23,8 @@ function AboutPage() {
   ];
 
   return (
+    <>
+    <PageMeta title={t.about.title} path="/about" />
     <SiteShell>
       <PageHero kicker={t.about.kicker} title={t.about.title} dek={t.about.dek} />
       <section className="mx-auto grid max-w-[1440px] gap-12 border-t border-edge px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-10">
@@ -63,5 +66,6 @@ function AboutPage() {
         </aside>
       </section>
     </SiteShell>
+    </>
   );
 }
