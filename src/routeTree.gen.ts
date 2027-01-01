@@ -11,20 +11,25 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
-import { Route as AboutIndexRouteImport } from './routes/about.index'
-import { Route as AboutBrandRouteImport } from './routes/about.brand'
-import { Route as AboutPartnersRouteImport } from './routes/about.partners'
-import { Route as AboutMediaRouteImport } from './routes/about.media'
-import { Route as AboutContactRouteImport } from './routes/about.contact'
+import { Route as AchievementsRouteImport } from './routes/achievements'
 import { Route as GamesRouteImport } from './routes/games'
 import { Route as LegalRouteImport } from './routes/legal'
 import { Route as MatchesRouteImport } from './routes/matches'
-import { Route as AchievementsRouteImport } from './routes/achievements'
-import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as RosterRouteImport } from './routes/roster'
-import { Route as RosterPlayerIdRouteImport } from './routes/roster.$playerId'
-import { Route as GamesGameIdRouteImport } from './routes/games.$gameId'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as StudioRouteImport } from './routes/studio'
+import { Route as AboutIndexRouteImport } from './routes/about.index'
+import { Route as AboutBrandRouteImport } from './routes/about.brand'
+import { Route as AboutContactRouteImport } from './routes/about.contact'
+import { Route as AboutMediaRouteImport } from './routes/about.media'
+import { Route as AboutPartnersRouteImport } from './routes/about.partners'
 import { Route as GamesIndexRouteImport } from './routes/games.index'
+import { Route as GamesGameIdRouteImport } from './routes/games.$gameId'
+import { Route as RosterPlayerIdRouteImport } from './routes/roster.$playerId'
+import { Route as StudioIndexRouteImport } from './routes/studio.index'
+import { Route as StudioMangaRouteImport } from './routes/studio.manga'
+import { Route as StudioMangaIndexRouteImport } from './routes/studio.manga.index'
+import { Route as StudioMangaEpisodeRouteImport } from './routes/studio.manga.$episode'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -36,30 +41,10 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AboutIndexRoute = AboutIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => AboutRoute,
-} as any)
-const AboutBrandRoute = AboutBrandRouteImport.update({
-  id: '/brand',
-  path: '/brand',
-  getParentRoute: () => AboutRoute,
-} as any)
-const AboutPartnersRoute = AboutPartnersRouteImport.update({
-  id: '/partners',
-  path: '/partners',
-  getParentRoute: () => AboutRoute,
-} as any)
-const AboutMediaRoute = AboutMediaRouteImport.update({
-  id: '/media',
-  path: '/media',
-  getParentRoute: () => AboutRoute,
-} as any)
-const AboutContactRoute = AboutContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => AboutRoute,
+const AchievementsRoute = AchievementsRouteImport.update({
+  id: '/achievements',
+  path: '/achievements',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const GamesRoute = GamesRouteImport.update({
   id: '/games',
@@ -76,9 +61,9 @@ const MatchesRoute = MatchesRouteImport.update({
   path: '/matches',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AchievementsRoute = AchievementsRouteImport.update({
-  id: '/achievements',
-  path: '/achievements',
+const RosterRoute = RosterRouteImport.update({
+  id: '/roster',
+  path: '/roster',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SettingsRoute = SettingsRouteImport.update({
@@ -86,96 +71,216 @@ const SettingsRoute = SettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RosterRoute = RosterRouteImport.update({
-  id: '/roster',
-  path: '/roster',
+const StudioRoute = StudioRouteImport.update({
+  id: '/studio',
+  path: '/studio',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RosterPlayerIdRoute = RosterPlayerIdRouteImport.update({
-  id: '/$playerId',
-  path: '/$playerId',
-  getParentRoute: () => RosterRoute,
+const AboutIndexRoute = AboutIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AboutRoute,
 } as any)
-const GamesGameIdRoute = GamesGameIdRouteImport.update({
-  id: '/$gameId',
-  path: '/$gameId',
-  getParentRoute: () => GamesRoute,
+const AboutBrandRoute = AboutBrandRouteImport.update({
+  id: '/brand',
+  path: '/brand',
+  getParentRoute: () => AboutRoute,
+} as any)
+const AboutContactRoute = AboutContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => AboutRoute,
+} as any)
+const AboutMediaRoute = AboutMediaRouteImport.update({
+  id: '/media',
+  path: '/media',
+  getParentRoute: () => AboutRoute,
+} as any)
+const AboutPartnersRoute = AboutPartnersRouteImport.update({
+  id: '/partners',
+  path: '/partners',
+  getParentRoute: () => AboutRoute,
 } as any)
 const GamesIndexRoute = GamesIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => GamesRoute,
 } as any)
+const GamesGameIdRoute = GamesGameIdRouteImport.update({
+  id: '/$gameId',
+  path: '/$gameId',
+  getParentRoute: () => GamesRoute,
+} as any)
+const RosterPlayerIdRoute = RosterPlayerIdRouteImport.update({
+  id: '/$playerId',
+  path: '/$playerId',
+  getParentRoute: () => RosterRoute,
+} as any)
+const StudioIndexRoute = StudioIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => StudioRoute,
+} as any)
+const StudioMangaRoute = StudioMangaRouteImport.update({
+  id: '/manga',
+  path: '/manga',
+  getParentRoute: () => StudioRoute,
+} as any)
+const StudioMangaIndexRoute = StudioMangaIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => StudioMangaRoute,
+} as any)
+const StudioMangaEpisodeRoute = StudioMangaEpisodeRouteImport.update({
+  id: '/$episode',
+  path: '/$episode',
+  getParentRoute: () => StudioMangaRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRouteWithChildren
-  '/about/': typeof AboutIndexRoute
-  '/about/brand': typeof AboutBrandRoute
-  '/about/partners': typeof AboutPartnersRoute
-  '/about/media': typeof AboutMediaRoute
-  '/about/contact': typeof AboutContactRoute
+  '/achievements': typeof AchievementsRoute
   '/games': typeof GamesRouteWithChildren
-  '/games/$gameId': typeof GamesGameIdRoute
   '/legal': typeof LegalRoute
   '/matches': typeof MatchesRoute
-  '/achievements': typeof AchievementsRoute
-  '/settings': typeof SettingsRoute
   '/roster': typeof RosterRouteWithChildren
+  '/settings': typeof SettingsRoute
+  '/studio': typeof StudioRouteWithChildren
+  '/about/brand': typeof AboutBrandRoute
+  '/about/contact': typeof AboutContactRoute
+  '/about/media': typeof AboutMediaRoute
+  '/about/partners': typeof AboutPartnersRoute
+  '/games/$gameId': typeof GamesGameIdRoute
   '/roster/$playerId': typeof RosterPlayerIdRoute
+  '/studio/manga': typeof StudioMangaRouteWithChildren
+  '/about/': typeof AboutIndexRoute
+  '/games/': typeof GamesIndexRoute
+  '/studio/': typeof StudioIndexRoute
+  '/studio/manga/$episode': typeof StudioMangaEpisodeRoute
+  '/studio/manga/': typeof StudioMangaIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/about': typeof AboutRouteWithChildren
-  '/about/': typeof AboutIndexRoute
-  '/about/brand': typeof AboutBrandRoute
-  '/about/partners': typeof AboutPartnersRoute
-  '/about/media': typeof AboutMediaRoute
-  '/about/contact': typeof AboutContactRoute
-  '/games': typeof GamesRouteWithChildren
-  '/games/$gameId': typeof GamesGameIdRoute
+  '/achievements': typeof AchievementsRoute
   '/legal': typeof LegalRoute
   '/matches': typeof MatchesRoute
-  '/achievements': typeof AchievementsRoute
-  '/settings': typeof SettingsRoute
   '/roster': typeof RosterRouteWithChildren
+  '/settings': typeof SettingsRoute
+  '/about/brand': typeof AboutBrandRoute
+  '/about/contact': typeof AboutContactRoute
+  '/about/media': typeof AboutMediaRoute
+  '/about/partners': typeof AboutPartnersRoute
+  '/games/$gameId': typeof GamesGameIdRoute
   '/roster/$playerId': typeof RosterPlayerIdRoute
+  '/about': typeof AboutIndexRoute
+  '/games': typeof GamesIndexRoute
+  '/studio': typeof StudioIndexRoute
+  '/studio/manga/$episode': typeof StudioMangaEpisodeRoute
+  '/studio/manga': typeof StudioMangaIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRouteWithChildren
-  '/about/': typeof AboutIndexRoute
-  '/about/brand': typeof AboutBrandRoute
-  '/about/partners': typeof AboutPartnersRoute
-  '/about/media': typeof AboutMediaRoute
-  '/about/contact': typeof AboutContactRoute
+  '/achievements': typeof AchievementsRoute
   '/games': typeof GamesRouteWithChildren
-  '/games/$gameId': typeof GamesGameIdRoute
   '/legal': typeof LegalRoute
   '/matches': typeof MatchesRoute
-  '/achievements': typeof AchievementsRoute
-  '/settings': typeof SettingsRoute
   '/roster': typeof RosterRouteWithChildren
+  '/settings': typeof SettingsRoute
+  '/studio': typeof StudioRouteWithChildren
+  '/about/brand': typeof AboutBrandRoute
+  '/about/contact': typeof AboutContactRoute
+  '/about/media': typeof AboutMediaRoute
+  '/about/partners': typeof AboutPartnersRoute
+  '/games/$gameId': typeof GamesGameIdRoute
   '/roster/$playerId': typeof RosterPlayerIdRoute
+  '/studio/manga': typeof StudioMangaRouteWithChildren
+  '/about/': typeof AboutIndexRoute
+  '/games/': typeof GamesIndexRoute
+  '/studio/': typeof StudioIndexRoute
+  '/studio/manga/$episode': typeof StudioMangaEpisodeRoute
+  '/studio/manga/': typeof StudioMangaIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/about/' | '/about/brand' | '/about/partners' | '/about/media' | '/about/contact' | '/games' | '/games/$gameId' | '/legal' | '/matches' | '/achievements' | '/settings' | '/roster' | '/roster/$playerId'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/achievements'
+    | '/games'
+    | '/legal'
+    | '/matches'
+    | '/roster'
+    | '/settings'
+    | '/studio'
+    | '/about/brand'
+    | '/about/contact'
+    | '/about/media'
+    | '/about/partners'
+    | '/games/$gameId'
+    | '/roster/$playerId'
+    | '/studio/manga'
+    | '/about/'
+    | '/games/'
+    | '/studio/'
+    | '/studio/manga/$episode'
+    | '/studio/manga/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/about/' | '/about/brand' | '/about/partners' | '/about/media' | '/about/contact' | '/games' | '/games/$gameId' | '/legal' | '/matches' | '/achievements' | '/settings' | '/roster' | '/roster/$playerId'
-  id: '__root__' | '/' | '/about' | '/about/' | '/about/brand' | '/about/partners' | '/about/media' | '/about/contact' | '/games' | '/games/$gameId' | '/legal' | '/matches' | '/achievements' | '/settings' | '/roster' | '/roster/$playerId'
+  to:
+    | '/'
+    | '/achievements'
+    | '/legal'
+    | '/matches'
+    | '/roster'
+    | '/settings'
+    | '/about/brand'
+    | '/about/contact'
+    | '/about/media'
+    | '/about/partners'
+    | '/games/$gameId'
+    | '/roster/$playerId'
+    | '/about'
+    | '/games'
+    | '/studio'
+    | '/studio/manga/$episode'
+    | '/studio/manga'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/achievements'
+    | '/games'
+    | '/legal'
+    | '/matches'
+    | '/roster'
+    | '/settings'
+    | '/studio'
+    | '/about/brand'
+    | '/about/contact'
+    | '/about/media'
+    | '/about/partners'
+    | '/games/$gameId'
+    | '/roster/$playerId'
+    | '/studio/manga'
+    | '/about/'
+    | '/games/'
+    | '/studio/'
+    | '/studio/manga/$episode'
+    | '/studio/manga/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRouteWithChildren
+  AchievementsRoute: typeof AchievementsRoute
   GamesRoute: typeof GamesRouteWithChildren
   LegalRoute: typeof LegalRoute
   MatchesRoute: typeof MatchesRoute
-  AchievementsRoute: typeof AchievementsRoute
-  SettingsRoute: typeof SettingsRoute
   RosterRoute: typeof RosterRouteWithChildren
+  SettingsRoute: typeof SettingsRoute
+  StudioRoute: typeof StudioRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -194,40 +299,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/about/': {
-      id: '/about/'
-      path: '/'
-      fullPath: '/about/'
-      preLoaderRoute: typeof AboutIndexRouteImport
-      parentRoute: typeof AboutRoute
-    }
-    '/about/brand': {
-      id: '/about/brand'
-      path: '/brand'
-      fullPath: '/about/brand'
-      preLoaderRoute: typeof AboutBrandRouteImport
-      parentRoute: typeof AboutRoute
-    }
-    '/about/partners': {
-      id: '/about/partners'
-      path: '/partners'
-      fullPath: '/about/partners'
-      preLoaderRoute: typeof AboutPartnersRouteImport
-      parentRoute: typeof AboutRoute
-    }
-    '/about/media': {
-      id: '/about/media'
-      path: '/media'
-      fullPath: '/about/media'
-      preLoaderRoute: typeof AboutMediaRouteImport
-      parentRoute: typeof AboutRoute
-    }
-    '/about/contact': {
-      id: '/about/contact'
-      path: '/contact'
-      fullPath: '/about/contact'
-      preLoaderRoute: typeof AboutContactRouteImport
-      parentRoute: typeof AboutRoute
+    '/achievements': {
+      id: '/achievements'
+      path: '/achievements'
+      fullPath: '/achievements'
+      preLoaderRoute: typeof AchievementsRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/games': {
       id: '/games'
@@ -235,20 +312,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/games'
       preLoaderRoute: typeof GamesRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/games/$gameId': {
-      id: '/games/$gameId'
-      path: '/$gameId'
-      fullPath: '/games/$gameId'
-      preLoaderRoute: typeof GamesGameIdRouteImport
-      parentRoute: typeof GamesRoute
-    }
-    '/games/': {
-      id: '/games/'
-      path: '/'
-      fullPath: '/games/'
-      preLoaderRoute: typeof GamesIndexRouteImport
-      parentRoute: typeof GamesRoute
     }
     '/legal': {
       id: '/legal'
@@ -264,11 +327,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MatchesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/achievements': {
-      id: '/achievements'
-      path: '/achievements'
-      fullPath: '/achievements'
-      preLoaderRoute: typeof AchievementsRouteImport
+    '/roster': {
+      id: '/roster'
+      path: '/roster'
+      fullPath: '/roster'
+      preLoaderRoute: typeof RosterRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/settings': {
@@ -278,12 +341,61 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/roster': {
-      id: '/roster'
-      path: '/roster'
-      fullPath: '/roster'
-      preLoaderRoute: typeof RosterRouteImport
+    '/studio': {
+      id: '/studio'
+      path: '/studio'
+      fullPath: '/studio'
+      preLoaderRoute: typeof StudioRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/about/': {
+      id: '/about/'
+      path: '/'
+      fullPath: '/about/'
+      preLoaderRoute: typeof AboutIndexRouteImport
+      parentRoute: typeof AboutRoute
+    }
+    '/about/brand': {
+      id: '/about/brand'
+      path: '/brand'
+      fullPath: '/about/brand'
+      preLoaderRoute: typeof AboutBrandRouteImport
+      parentRoute: typeof AboutRoute
+    }
+    '/about/contact': {
+      id: '/about/contact'
+      path: '/contact'
+      fullPath: '/about/contact'
+      preLoaderRoute: typeof AboutContactRouteImport
+      parentRoute: typeof AboutRoute
+    }
+    '/about/media': {
+      id: '/about/media'
+      path: '/media'
+      fullPath: '/about/media'
+      preLoaderRoute: typeof AboutMediaRouteImport
+      parentRoute: typeof AboutRoute
+    }
+    '/about/partners': {
+      id: '/about/partners'
+      path: '/partners'
+      fullPath: '/about/partners'
+      preLoaderRoute: typeof AboutPartnersRouteImport
+      parentRoute: typeof AboutRoute
+    }
+    '/games/': {
+      id: '/games/'
+      path: '/'
+      fullPath: '/games/'
+      preLoaderRoute: typeof GamesIndexRouteImport
+      parentRoute: typeof GamesRoute
+    }
+    '/games/$gameId': {
+      id: '/games/$gameId'
+      path: '/$gameId'
+      fullPath: '/games/$gameId'
+      preLoaderRoute: typeof GamesGameIdRouteImport
+      parentRoute: typeof GamesRoute
     }
     '/roster/$playerId': {
       id: '/roster/$playerId'
@@ -292,27 +404,66 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RosterPlayerIdRouteImport
       parentRoute: typeof RosterRoute
     }
+    '/studio/': {
+      id: '/studio/'
+      path: '/'
+      fullPath: '/studio/'
+      preLoaderRoute: typeof StudioIndexRouteImport
+      parentRoute: typeof StudioRoute
+    }
+    '/studio/manga': {
+      id: '/studio/manga'
+      path: '/manga'
+      fullPath: '/studio/manga'
+      preLoaderRoute: typeof StudioMangaRouteImport
+      parentRoute: typeof StudioRoute
+    }
+    '/studio/manga/': {
+      id: '/studio/manga/'
+      path: '/'
+      fullPath: '/studio/manga/'
+      preLoaderRoute: typeof StudioMangaIndexRouteImport
+      parentRoute: typeof StudioMangaRoute
+    }
+    '/studio/manga/$episode': {
+      id: '/studio/manga/$episode'
+      path: '/$episode'
+      fullPath: '/studio/manga/$episode'
+      preLoaderRoute: typeof StudioMangaEpisodeRouteImport
+      parentRoute: typeof StudioMangaRoute
+    }
   }
 }
 
 interface AboutRouteChildren {
-  AboutIndexRoute: typeof AboutIndexRoute
   AboutBrandRoute: typeof AboutBrandRoute
-  AboutPartnersRoute: typeof AboutPartnersRoute
-  AboutMediaRoute: typeof AboutMediaRoute
   AboutContactRoute: typeof AboutContactRoute
+  AboutMediaRoute: typeof AboutMediaRoute
+  AboutPartnersRoute: typeof AboutPartnersRoute
+  AboutIndexRoute: typeof AboutIndexRoute
 }
 
 const AboutRouteChildren: AboutRouteChildren = {
-  AboutIndexRoute: AboutIndexRoute,
   AboutBrandRoute: AboutBrandRoute,
-  AboutPartnersRoute: AboutPartnersRoute,
-  AboutMediaRoute: AboutMediaRoute,
   AboutContactRoute: AboutContactRoute,
+  AboutMediaRoute: AboutMediaRoute,
+  AboutPartnersRoute: AboutPartnersRoute,
+  AboutIndexRoute: AboutIndexRoute,
 }
 
-const AboutRouteWithChildren =
-  AboutRoute._addFileChildren(AboutRouteChildren)
+const AboutRouteWithChildren = AboutRoute._addFileChildren(AboutRouteChildren)
+
+interface GamesRouteChildren {
+  GamesGameIdRoute: typeof GamesGameIdRoute
+  GamesIndexRoute: typeof GamesIndexRoute
+}
+
+const GamesRouteChildren: GamesRouteChildren = {
+  GamesGameIdRoute: GamesGameIdRoute,
+  GamesIndexRoute: GamesIndexRoute,
+}
+
+const GamesRouteWithChildren = GamesRoute._addFileChildren(GamesRouteChildren)
 
 interface RosterRouteChildren {
   RosterPlayerIdRoute: typeof RosterPlayerIdRoute
@@ -325,28 +476,43 @@ const RosterRouteChildren: RosterRouteChildren = {
 const RosterRouteWithChildren =
   RosterRoute._addFileChildren(RosterRouteChildren)
 
-interface GamesRouteChildren {
-  GamesGameIdRoute: typeof GamesGameIdRoute
-  GamesIndexRoute: typeof GamesIndexRoute
+interface StudioMangaRouteChildren {
+  StudioMangaEpisodeRoute: typeof StudioMangaEpisodeRoute
+  StudioMangaIndexRoute: typeof StudioMangaIndexRoute
 }
 
-const GamesRouteChildren: GamesRouteChildren = {
-  GamesGameIdRoute: GamesGameIdRoute,
-  GamesIndexRoute: GamesIndexRoute,
+const StudioMangaRouteChildren: StudioMangaRouteChildren = {
+  StudioMangaEpisodeRoute: StudioMangaEpisodeRoute,
+  StudioMangaIndexRoute: StudioMangaIndexRoute,
 }
 
-const GamesRouteWithChildren =
-  GamesRoute._addFileChildren(GamesRouteChildren)
+const StudioMangaRouteWithChildren = StudioMangaRoute._addFileChildren(
+  StudioMangaRouteChildren,
+)
+
+interface StudioRouteChildren {
+  StudioMangaRoute: typeof StudioMangaRouteWithChildren
+  StudioIndexRoute: typeof StudioIndexRoute
+}
+
+const StudioRouteChildren: StudioRouteChildren = {
+  StudioMangaRoute: StudioMangaRouteWithChildren,
+  StudioIndexRoute: StudioIndexRoute,
+}
+
+const StudioRouteWithChildren =
+  StudioRoute._addFileChildren(StudioRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRouteWithChildren,
+  AchievementsRoute: AchievementsRoute,
   GamesRoute: GamesRouteWithChildren,
   LegalRoute: LegalRoute,
   MatchesRoute: MatchesRoute,
-  AchievementsRoute: AchievementsRoute,
-  SettingsRoute: SettingsRoute,
   RosterRoute: RosterRouteWithChildren,
+  SettingsRoute: SettingsRoute,
+  StudioRoute: StudioRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

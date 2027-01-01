@@ -12,6 +12,7 @@ const shell = readFileSync(shellPath, "utf8");
 const copy = JSON.parse(readFileSync("content/copy.json", "utf8")).de;
 const site = JSON.parse(readFileSync("content/site.json", "utf8"));
 const team = JSON.parse(readFileSync("content/team.json", "utf8"));
+const studio = JSON.parse(readFileSync("content/studio.json", "utf8"));
 
 const origin = (process.env.VITE_SITE_ORIGIN || "https://blizzen-esport.de").replace(/\/$/, "");
 const base = (process.env.GITHUB_PAGES_BASE || "/").replace(/\/$/, "");
@@ -77,6 +78,9 @@ const pages = [
   ["about/contact/index.html", copy.contact.title, "/about/contact"],
   ["legal.html", copy.legal.title, "/legal"],
   ["settings.html", copy.settings.title, "/settings"],
+  ["studio.html", copy.studio.title, "/studio"],
+  ["studio/index.html", copy.studio.title, "/studio"],
+  ["studio/manga/index.html", copy.studio.mangaTitle, "/studio/manga"],
   ["404.html", copy.notFound.title, "/"],
 ];
 
@@ -88,6 +92,12 @@ for (const game of site.games ?? []) {
 for (const player of team) {
   if (!player?.id || !player?.ign) continue;
   pages.push([`roster/${player.id}/index.html`, player.ign, `/roster/${player.id}`]);
+}
+
+for (const episode of studio.manga?.episodes ?? []) {
+  if (!episode?.id || !episode?.title) continue;
+  const label = `${copy.studio.episode} ${episode.number}: ${episode.title}`;
+  pages.push([`studio/manga/${episode.id}/index.html`, label, `/studio/manga/${episode.id}`]);
 }
 
 for (const [relHtml, label, path] of pages) writePage(relHtml, label, path);

@@ -22,6 +22,7 @@ export function SiteHeader() {
   const aboutActive = pathname === "/about" || pathname.startsWith("/about/");
   const teamActive = teamNavActive(pathname);
   const settingsActive = pathname === "/settings";
+  const studioActive = pathname === "/studio" || pathname.startsWith("/studio/");
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-edge/80 bg-void/90 backdrop-blur-md">
@@ -63,6 +64,15 @@ export function SiteHeader() {
             active={teamActive}
             pathname={pathname}
           />
+          <Link
+            to="/studio"
+            className={cn(
+              "font-display text-[13px] tracking-[0.16em] uppercase transition-colors duration-150",
+              studioActive ? "text-fog" : "text-mist hover:text-fog",
+            )}
+          >
+            {t.nav.studio}
+          </Link>
           <Link
             to="/settings"
             className={cn(
@@ -129,6 +139,13 @@ export function SiteHeader() {
                 </Link>
               ))
             : null}
+          <Link
+            to="/studio"
+            onClick={() => setMenu(false)}
+            className="flex h-12 items-center border-b border-edge font-display text-lg tracking-[0.14em] uppercase"
+          >
+            {t.nav.studio}
+          </Link>
           <Link
             to="/settings"
             onClick={() => setMenu(false)}
