@@ -1,0 +1,70 @@
+{
+  "polls": [
+    {
+      "id": "cobalt-porcelain",
+      "date": "2026-11-27",
+      "winner": "Cobalt Porcelain",
+      "opponent": "Scrap Weld",
+      "percent": 73,
+      "votes": 11,
+      "pollUrl": "https://x.com/TheLarsOfUs/status/2126392250037133642",
+      "resultUrl": "https://x.com/TheLarsOfUs/status/2127009845991637168",
+      "image": "media/skins/cobalt-porcelain.webp"
+    },
+    {
+      "id": "red-tiger",
+      "date": "2026-11-20",
+      "winner": "Red Tiger",
+      "opponent": "Verdigris",
+      "percent": 71,
+      "votes": 7,
+      "pollUrl": "https://x.com/TheLarsOfUs/status/2123869824153448513",
+      "resultUrl": "",
+      "image": ""
+    },
+    {
+      "id": "kintsugi",
+      "date": "2026-11-13",
+      "winner": "Kintsugi",
+      "opponent": "Hazard Yard",
+      "percent": 67,
+      "votes": 9,
+      "pollUrl": "https://x.com/TheLarsOfUs/status/2121323960390275224",
+      "resultUrl": "",
+      "image": ""
+    },
+    {
+      "id": "mangrove",
+      "date": "2026-11-06",
+      "winner": "Mangrove",
+      "opponent": "Ash Wheel",
+      "percent": 80,
+      "votes": 5,
+      "pollUrl": "https://x.com/TheLarsOfUs/status/2118798937578422561",
+      "resultUrl": "",
+      "image": ""
+    },
+    {
+      "id": "bone-saint",
+      "date": "2026-10-30",
+      "winner": "Bone Saint",
+      "opponent": "Dune Glass",
+      "percent": 60,
+      "votes": 5,
+      "pollUrl": "https://x.com/TheLarsOfUs/status/2116221515372929097",
+      "resultUrl": "",
+      "image": ""
+    },
+    {
+      "id": "toxic-bloom",
+      "date": "2026-10-23",
+      "winner": "Toxic Bloom",
+      "opponent": "Red Lacouer",
+      "percent": 89,
+      "votes": 9,
+      "pollUrl": "https://x.com/TheLarsOfUs/status/2113682044244963838",
+      "resultUrl": "https://x.com/TheLarsOfUs/status/2114047363606266243",
+      "image": "media/skins/toxic-bloom.webp"
+    }
+  ]
+}

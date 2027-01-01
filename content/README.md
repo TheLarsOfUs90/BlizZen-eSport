@@ -94,6 +94,12 @@ Der Bereich `/studio` listet Projekte. Der Manga bleibt gesperrt, bis `releaseAt
 
 `xUrl` immer auf den konkreten X-Post setzen, sobald er live ist. Bis dahin darf der Profil-Link stehen.
 
+## Skin Friday
+
+Datei: `skins.json`
+
+Neue Umfrage oben anhängen. Pflicht: `id`, `date` (`YYYY-MM-DD`), `winner`, `pollUrl`. `resultUrl` nur setzen, wenn es einen eigenen Ergebnis-Post gibt. Vorschaubild nach `public/media/skins/` legen und als `image` eintragen, zum Beispiel `media/skins/toxic-bloom.webp`.
+
 ## Sicherheit beim Editieren
 
 - Nur Fotos und Texte mit Einverständnis der Person.

@@ -255,12 +255,18 @@
       "keys": "Pfeiltasten blättern.",
       "releaseNote": "Neue Episoden zuerst auf X, sonntags um 18:00 MEZ. Danach hier.",
       "episode": "Episode",
-      "skinsKicker": "Studio",
+      "skinsKicker": "Skin Friday",
       "skinsTitle": "OTG Fan Waffenskins.",
-      "skinsDek": "Inoffizielle Fan-Waffenskins für Off The Grid.",
-      "skinsDisclaimer": "Inoffizielle Fan-Arbeit. Nicht mit Off The Grid oder Gunzilla verbunden.",
-      "skinsEmpty": "Noch keine Skins.",
-      "skinsEmptyP": "Sobald Fan-Waffenskins stehen, erscheinen sie hier. Bis dahin geht’s auf X weiter."
+      "skinsDek": "Die Skin-Friday-Umfragen von @TheLarsOfUs. Jede Karte verlinkt den Original-Post auf X.",
+      "skinsDisclaimer": "Fan-Konzepte. Nicht mit Off The Grid oder Gunzilla verbunden.",
+      "skinsEmpty": "Noch keine Umfragen.",
+      "skinsEmptyP": "Neue Skin-Friday-Umfragen erscheinen hier, sobald sie eingetragen sind.",
+      "skinsFriday": "Skin Friday",
+      "skinsWinner": "Gewinner",
+      "skinsVs": "gegen",
+      "skinsVotes": "Stimmen",
+      "skinsPoll": "Umfrage auf X",
+      "skinsResult": "Ergebnis auf X"
     }
   },
   "en": {
@@ -519,12 +525,18 @@
       "keys": "Arrow keys turn the page.",
       "releaseNote": "New episodes go up on X first, Sundays at 18:00 CET. Then here.",
       "episode": "Episode",
-      "skinsKicker": "Studio",
+      "skinsKicker": "Skin Friday",
       "skinsTitle": "OTG Fan Waffenskins.",
-      "skinsDek": "Unofficial fan weapon skins for Off The Grid.",
-      "skinsDisclaimer": "Unofficial fan work. Not affiliated with Off The Grid or Gunzilla.",
-      "skinsEmpty": "No skins yet.",
-      "skinsEmptyP": "Fan weapon skins will show up here once they exist. Until then, follow along on X."
+      "skinsDek": "The Skin Friday polls from @TheLarsOfUs. Each card links the original post on X.",
+      "skinsDisclaimer": "Fan concepts. Not affiliated with Off The Grid or Gunzilla.",
+      "skinsEmpty": "No polls yet.",
+      "skinsEmptyP": "New Skin Friday polls show up here once they are added.",
+      "skinsFriday": "Skin Friday",
+      "skinsWinner": "Winner",
+      "skinsVs": "vs",
+      "skinsVotes": "votes",
+      "skinsPoll": "Poll on X",
+      "skinsResult": "Result on X"
     }
   }
 }
