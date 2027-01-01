@@ -174,7 +174,7 @@
     "matches": {
       "kicker": "Team",
       "title": "Alle Matches.",
-      "dek": "Wöchentliche Abende mit dem nächsten Datum. Vergangen zeigt den letzten Slot. Ergebnisse tragen wir ein, sobald wir sie haben.",
+      "dek": "Anstehende Termine und vergangene Abende. Ergebnisse stehen dabei, sobald wir sie haben.",
       "upcoming": "Anstehend",
       "past": "Vergangen",
       "weekly": "Jede Woche",
@@ -399,7 +399,7 @@
     "matches": {
       "kicker": "Team",
       "title": "All matches.",
-      "dek": "Weekly nights with the next date. Past shows the last slot. We add scores once we have them.",
+      "dek": "Upcoming dates and past nights. Scores appear once we have them.",
       "upcoming": "Upcoming",
       "past": "Past",
       "weekly": "Every week",

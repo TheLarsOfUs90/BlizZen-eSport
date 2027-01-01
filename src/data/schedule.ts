@@ -86,11 +86,36 @@ export function formatSlot(at: Date, locale: Locale, time: string) {
   return `${date} · ${time} CET`;
 }
 
+function dayKey(date: Date) {
+  const bag = parts(date);
+  return `${bag.year}-${bag.month}-${bag.day}`;
+}
+
+function berlinMidnight(day: string) {
+  const year = Number(day.slice(0, 4));
+  const month = Number(day.slice(5, 7));
+  const date = Number(day.slice(8, 10));
+  return zonedToDate(year, month, date, 0, 0);
+}
+
+function seriesEnded(match: ClubMatch, at: Date) {
+  return Boolean(match.until && dayKey(at) >= match.until);
+}
+
 function slotFor(match: ClubMatch, phase: "upcoming" | "past", now: Date): Slot | undefined {
   if (match.repeat === "weekly" && match.weekday && match.time) {
-    const at = occurrence(match.weekday, match.time, phase, now);
-    return at ? { match, at, weekly: true } : undefined;
+    if (phase === "upcoming" && match.status === "past") return undefined;
+    let at = occurrence(match.weekday, match.time, phase, now);
+    if (!at) return undefined;
+    if (seriesEnded(match, at)) {
+      if (phase === "upcoming" || !match.until) return undefined;
+      const cutoff = berlinMidnight(match.until);
+      at = occurrence(match.weekday, match.time, "past", cutoff);
+      if (!at || seriesEnded(match, at) || at.getTime() > now.getTime()) return undefined;
+    }
+    return { match, at, weekly: true };
   }
+  if (match.until && dayKey(now) >= match.until && phase === "upcoming") return undefined;
   if (match.status === "live" && phase === "upcoming") return { match, at: now, weekly: false };
   if (match.status === phase) return { match, weekly: false };
   return undefined;

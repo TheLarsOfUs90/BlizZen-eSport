@@ -2,7 +2,8 @@
   {
     "id": "otg-aleksa-mon",
     "game": "otg",
-    "status": "upcoming",
+    "status": "past",
+    "until": "2027-01-01",
     "kind": "event",
     "repeat": "weekly",
     "weekday": 1,
@@ -33,7 +34,8 @@
   {
     "id": "otg-cosmic-tue",
     "game": "otg",
-    "status": "upcoming",
+    "status": "past",
+    "until": "2027-01-01",
     "kind": "event",
     "repeat": "weekly",
     "weekday": 2,
@@ -46,7 +48,8 @@
   {
     "id": "otg-aleksa-wed",
     "game": "otg",
-    "status": "upcoming",
+    "status": "past",
+    "until": "2027-01-01",
     "kind": "event",
     "repeat": "weekly",
     "weekday": 3,
@@ -59,7 +62,8 @@
   {
     "id": "otg-cosmic-thu",
     "game": "otg",
-    "status": "upcoming",
+    "status": "past",
+    "until": "2027-01-01",
     "kind": "event",
     "repeat": "weekly",
     "weekday": 4,

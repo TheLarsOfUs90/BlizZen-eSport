@@ -72,6 +72,16 @@ Hinweise:
 - `socials` sind optional. Leere Links werden nicht angezeigt.
 - Die Mitgliederzahl auf der Startseite zählt automatisch die Einträge in `team.json`.
 
+## Matches und Community-Events
+
+Datei: `matches.json`
+
+Wöchentliche Termine stehen mit `"repeat": "weekly"`, `"weekday"` (1 = Montag … 7 = Sonntag) und `"time"` (`HH:MM`, Europe/Berlin).
+
+`"until": "2027-01-01"` beendet die Serie: ab diesem Kalendertag erscheint sie nicht mehr unter Anstehend. Unter Vergangen bleibt der letzte Slot vor diesem Tag.
+
+`"status": "past"` nimmt einen wöchentlichen Termin ebenfalls aus Anstehend.
+
 ## Games
 
 Datei: `site.json` → `games`. `"soon": true` markiert Titel als „Ab Release“.
