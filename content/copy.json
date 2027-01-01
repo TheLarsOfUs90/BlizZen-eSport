@@ -23,7 +23,8 @@
       "close": "Schließen",
       "lang": "Sprache",
       "themeLight": "Hell",
-      "themeDark": "Dunkel"
+      "themeDark": "Dunkel",
+      "studio": "Studio"
     },
     "home": {
       "kicker": "BlizZen eSport",
@@ -222,6 +223,36 @@
       "title": "Falscher Server.",
       "dek": "Die Seite gibt’s nicht. Zurück zum Bolt.",
       "cta": "Zur Startseite"
+    },
+    "studio": {
+      "kicker": "Studio",
+      "title": "Studio.",
+      "dek": "Fan-Projekte neben dem Clan. Weitere Arbeiten können hier dazukommen.",
+      "soon": "Folgt",
+      "soonTitle": "Weitere Projekte.",
+      "soonP": "Neue Arbeiten landen hier, sobald sie stehen.",
+      "open": "Öffnen",
+      "mangaKicker": "Fan-Manga",
+      "mangaTitle": "The Voice on the Regen Line.",
+      "mangaDek": "Inoffizieller Off-the-Grid-Fan-Manga. Arc 1, sechs Episoden.",
+      "disclaimer": "Inoffizieller Fan-Manga. Nicht mit Off The Grid oder Gunzilla verbunden.",
+      "episodes": "Episoden",
+      "locked": "Gesperrt",
+      "available": "Lesbar",
+      "coming": "Kommt am",
+      "read": "Lesen",
+      "onX": "Auf X lesen",
+      "pagesPending": "Die Episode ist auf X. Die Seiten folgen hier, sobald sie eingepflegt sind.",
+      "backStudio": "Studio",
+      "backManga": "Zum Manga",
+      "page": "Seite",
+      "prev": "Zurück",
+      "next": "Weiter",
+      "zoomIn": "Vergrößern",
+      "zoomOut": "Verkleinern",
+      "keys": "Pfeiltasten blättern.",
+      "releaseNote": "Neue Episoden zuerst auf X, sonntags um 18:00 MEZ. Danach hier.",
+      "episode": "Episode"
     }
   },
   "en": {
@@ -248,7 +279,8 @@
       "close": "Close",
       "lang": "Language",
       "themeLight": "Light",
-      "themeDark": "Dark"
+      "themeDark": "Dark",
+      "studio": "Studio"
     },
     "home": {
       "kicker": "BlizZen eSport",
@@ -447,6 +479,36 @@
       "title": "Wrong server.",
       "dek": "That page isn’t here. Back to the bolt.",
       "cta": "Home"
+    },
+    "studio": {
+      "kicker": "Studio",
+      "title": "Studio.",
+      "dek": "Fan projects beside the club. More work can land here later.",
+      "soon": "Soon",
+      "soonTitle": "More projects.",
+      "soonP": "New work shows up here once it is ready.",
+      "open": "Open",
+      "mangaKicker": "Fan manga",
+      "mangaTitle": "The Voice on the Regen Line.",
+      "mangaDek": "Unofficial Off the Grid fan manga. Arc 1, six episodes.",
+      "disclaimer": "Unofficial fan manga. Not affiliated with Off The Grid or Gunzilla.",
+      "episodes": "Episodes",
+      "locked": "Locked",
+      "available": "Readable",
+      "coming": "Out on",
+      "read": "Read",
+      "onX": "Read on X",
+      "pagesPending": "The episode is on X. The pages follow here once they are added.",
+      "backStudio": "Studio",
+      "backManga": "Back to manga",
+      "page": "Page",
+      "prev": "Previous",
+      "next": "Next",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "keys": "Arrow keys turn the page.",
+      "releaseNote": "New episodes go up on X first, Sundays at 18:00 CET. Then here.",
+      "episode": "Episode"
     }
   }
 }
