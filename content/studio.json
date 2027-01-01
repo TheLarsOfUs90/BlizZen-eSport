@@ -1,0 +1,93 @@
+{
+  "xProfile": "https://x.com/TheLarsOfUs",
+  "projects": [
+    {
+      "id": "otg-manga",
+      "href": "/studio/manga",
+      "cover": "media/manga/cover.webp",
+      "title": {
+        "de": "OTG Fan Manga",
+        "en": "OTG Fan Manga"
+      },
+      "blurb": {
+        "de": "Arc 1: The Voice on the Regen Line. Sechs Episoden.",
+        "en": "Arc 1: The Voice on the Regen Line. Six episodes."
+      },
+      "status": {
+        "de": "Arc 1",
+        "en": "Arc 1"
+      }
+    },
+    {
+      "id": "otg-skins",
+      "href": "/studio/waffenskins",
+      "title": {
+        "de": "OTG Fan Waffenskins",
+        "en": "OTG Fan Waffenskins"
+      },
+      "blurb": {
+        "de": "Skin Friday. Umfragen und Gewinner, jeweils mit Link zu X.",
+        "en": "Skin Friday. Polls and winners, each linked to X."
+      },
+      "status": {
+        "de": "Skin Friday",
+        "en": "Skin Friday"
+      }
+    }
+  ],
+  "manga": {
+    "title": "The Voice on the Regen Line",
+    "cover": "media/manga/cover.webp",
+    "xUrl": "https://x.com/TheLarsOfUs/status/2137256711647887745",
+    "episodes": [
+      {
+        "id": "ep01",
+        "number": 1,
+        "title": "Last Life",
+        "releaseAt": "2027-01-03T18:00:00+01:00",
+        "xUrl": "https://x.com/TheLarsOfUs/status/2138634677606818235",
+        "pages": []
+      },
+      {
+        "id": "ep02",
+        "number": 2,
+        "title": "Dead Air",
+        "releaseAt": "2027-01-10T18:00:00+01:00",
+        "xUrl": "https://x.com/TheLarsOfUs",
+        "pages": []
+      },
+      {
+        "id": "ep03",
+        "number": 3,
+        "title": "Cranes and Cartels",
+        "releaseAt": "2027-01-17T18:00:00+01:00",
+        "xUrl": "https://x.com/TheLarsOfUs",
+        "pages": []
+      },
+      {
+        "id": "ep04",
+        "number": 4,
+        "title": "Villa of Fear",
+        "releaseAt": "2027-01-24T18:00:00+01:00",
+        "xUrl": "https://x.com/TheLarsOfUs",
+        "pages": []
+      },
+      {
+        "id": "ep05",
+        "number": 5,
+        "title": "Inside Job",
+        "releaseAt": "2027-01-31T18:00:00+01:00",
+        "xUrl": "https://x.com/TheLarsOfUs",
+        "pages": []
+      },
+      {
+        "id": "ep06",
+        "number": 6,
+        "title": "Final Respawn",
+        "releaseAt": "2027-02-07T18:00:00+01:00",
+        "xUrl": "https://x.com/TheLarsOfUs",
+        "pages": []
+      }
+    ]
+  }
+}

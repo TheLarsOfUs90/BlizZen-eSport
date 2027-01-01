@@ -4,6 +4,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { org } from "@/data/org";
 import { usePrefs } from "@/lib/prefs";
 import { aboutNav } from "@/lib/about-nav";
+import { studioNav, studioNavActive } from "@/lib/studio-nav";
 import { teamNav, teamNavActive } from "@/lib/team-nav";
 import { NavDropdown } from "@/components/nav-dropdown";
 import { cn } from "@/lib/utils";
@@ -17,11 +18,14 @@ export function SiteHeader() {
   const [menu, setMenu] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
   const [teamOpen, setTeamOpen] = useState(false);
+  const [studioOpen, setStudioOpen] = useState(false);
   const aboutItems = aboutNav(t);
   const teamItems = teamNav(t);
+  const studioItems = studioNav(t);
   const aboutActive = pathname === "/about" || pathname.startsWith("/about/");
   const teamActive = teamNavActive(pathname);
   const settingsActive = pathname === "/settings";
+  const studioActive = studioNavActive(pathname);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-edge/80 bg-void/90 backdrop-blur-md">
@@ -61,6 +65,13 @@ export function SiteHeader() {
             rootTo="/roster"
             items={teamItems}
             active={teamActive}
+            pathname={pathname}
+          />
+          <NavDropdown
+            label={t.nav.studio}
+            rootTo="/studio"
+            items={studioItems}
+            active={studioActive}
             pathname={pathname}
           />
           <Link
@@ -119,6 +130,26 @@ export function SiteHeader() {
           </button>
           {teamOpen
             ? teamItems.map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => setMenu(false)}
+                  className="flex h-11 items-center border-b border-edge pl-4 font-display text-base tracking-[0.14em] uppercase text-mist"
+                >
+                  {item.label}
+                </Link>
+              ))
+            : null}
+          <button
+            type="button"
+            onClick={() => setStudioOpen((v) => !v)}
+            className="flex h-12 w-full items-center justify-between border-b border-edge font-display text-lg tracking-[0.14em] uppercase"
+          >
+            {t.nav.studio}
+            <ChevronDown className={cn("size-4 transition", studioOpen && "rotate-180")} />
+          </button>
+          {studioOpen
+            ? studioItems.map((item) => (
                 <Link
                   key={item.to}
                   to={item.to}

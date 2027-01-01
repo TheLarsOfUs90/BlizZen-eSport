@@ -86,6 +86,20 @@ Wöchentliche Termine stehen mit `"repeat": "weekly"`, `"weekday"` (1 = Montag �
 
 Datei: `site.json` → `games`. `"soon": true` markiert Titel als „Ab Release“.
 
+## Studio und Manga
+
+Datei: `studio.json`
+
+Der Bereich `/studio` listet Projekte. Der Manga bleibt gesperrt, bis `releaseAt` erreicht ist. Seitenbilder gehören erst nach dem jeweiligen X-Post nach `public/media/manga/epXX/` und in `pages`. Vorher bleibt `pages` leer, damit unveröffentlichte Seiten nicht im öffentlichen Repo liegen.
+
+`xUrl` immer auf den konkreten X-Post setzen, sobald er live ist. Bis dahin darf der Profil-Link stehen.
+
+## Skin Friday
+
+Datei: `skins.json`
+
+Neue Umfrage oben anhängen. Pflicht: `id`, `date` (`YYYY-MM-DD`), `winner`, `pollUrl`. `resultUrl` nur setzen, wenn es einen eigenen Ergebnis-Post gibt. Vorschaubild nach `public/media/skins/` legen und als `image` eintragen, zum Beispiel `media/skins/toxic-bloom.webp`.
+
 ## Sicherheit beim Editieren
 
 - Nur Fotos und Texte mit Einverständnis der Person.
