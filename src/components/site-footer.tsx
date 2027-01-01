@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { org } from "@/data/org";
 import { usePrefs } from "@/lib/prefs";
 import { aboutNav } from "@/lib/about-nav";
+import { studioNav } from "@/lib/studio-nav";
 import { teamNav } from "@/lib/team-nav";
 import { SocialLinks } from "@/components/social-links";
 import { asset } from "@/lib/asset";
@@ -39,11 +40,13 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link to="/studio" className="hover:text-fog">
-                {t.nav.studio}
-              </Link>
-            </li>
+            {studioNav(t).map((item) => (
+              <li key={item.to}>
+                <Link to={item.to} className="hover:text-fog">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
             <li>
               <Link to="/settings" className="hover:text-fog">
                 {t.nav.settings}

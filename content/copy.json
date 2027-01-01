@@ -24,7 +24,9 @@
       "lang": "Sprache",
       "themeLight": "Hell",
       "themeDark": "Dunkel",
-      "studio": "Studio"
+      "studio": "Studio",
+      "manga": "OTG Fan Manga",
+      "skins": "OTG Fan Waffenskins"
     },
     "home": {
       "kicker": "BlizZen eSport",
@@ -252,7 +254,13 @@
       "zoomOut": "Verkleinern",
       "keys": "Pfeiltasten blättern.",
       "releaseNote": "Neue Episoden zuerst auf X, sonntags um 18:00 MEZ. Danach hier.",
-      "episode": "Episode"
+      "episode": "Episode",
+      "skinsKicker": "Studio",
+      "skinsTitle": "OTG Fan Waffenskins.",
+      "skinsDek": "Inoffizielle Fan-Waffenskins für Off The Grid.",
+      "skinsDisclaimer": "Inoffizielle Fan-Arbeit. Nicht mit Off The Grid oder Gunzilla verbunden.",
+      "skinsEmpty": "Noch keine Skins.",
+      "skinsEmptyP": "Sobald Fan-Waffenskins stehen, erscheinen sie hier. Bis dahin geht’s auf X weiter."
     }
   },
   "en": {
@@ -280,7 +288,9 @@
       "lang": "Language",
       "themeLight": "Light",
       "themeDark": "Dark",
-      "studio": "Studio"
+      "studio": "Studio",
+      "manga": "OTG Fan Manga",
+      "skins": "OTG Fan Waffenskins"
     },
     "home": {
       "kicker": "BlizZen eSport",
@@ -508,7 +518,13 @@
       "zoomOut": "Zoom out",
       "keys": "Arrow keys turn the page.",
       "releaseNote": "New episodes go up on X first, Sundays at 18:00 CET. Then here.",
-      "episode": "Episode"
+      "episode": "Episode",
+      "skinsKicker": "Studio",
+      "skinsTitle": "OTG Fan Waffenskins.",
+      "skinsDek": "Unofficial fan weapon skins for Off The Grid.",
+      "skinsDisclaimer": "Unofficial fan work. Not affiliated with Off The Grid or Gunzilla.",
+      "skinsEmpty": "No skins yet.",
+      "skinsEmptyP": "Fan weapon skins will show up here once they exist. Until then, follow along on X."
     }
   }
 }

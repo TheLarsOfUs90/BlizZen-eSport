@@ -28,6 +28,7 @@ import { Route as GamesGameIdRouteImport } from './routes/games.$gameId'
 import { Route as RosterPlayerIdRouteImport } from './routes/roster.$playerId'
 import { Route as StudioIndexRouteImport } from './routes/studio.index'
 import { Route as StudioMangaRouteImport } from './routes/studio.manga'
+import { Route as StudioWaffenskinsRouteImport } from './routes/studio.waffenskins'
 import { Route as StudioMangaIndexRouteImport } from './routes/studio.manga.index'
 import { Route as StudioMangaEpisodeRouteImport } from './routes/studio.manga.$episode'
 
@@ -126,6 +127,11 @@ const StudioMangaRoute = StudioMangaRouteImport.update({
   path: '/manga',
   getParentRoute: () => StudioRoute,
 } as any)
+const StudioWaffenskinsRoute = StudioWaffenskinsRouteImport.update({
+  id: '/waffenskins',
+  path: '/waffenskins',
+  getParentRoute: () => StudioRoute,
+} as any)
 const StudioMangaIndexRoute = StudioMangaIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -154,6 +160,7 @@ export interface FileRoutesByFullPath {
   '/games/$gameId': typeof GamesGameIdRoute
   '/roster/$playerId': typeof RosterPlayerIdRoute
   '/studio/manga': typeof StudioMangaRouteWithChildren
+  '/studio/waffenskins': typeof StudioWaffenskinsRoute
   '/about/': typeof AboutIndexRoute
   '/games/': typeof GamesIndexRoute
   '/studio/': typeof StudioIndexRoute
@@ -173,6 +180,7 @@ export interface FileRoutesByTo {
   '/about/partners': typeof AboutPartnersRoute
   '/games/$gameId': typeof GamesGameIdRoute
   '/roster/$playerId': typeof RosterPlayerIdRoute
+  '/studio/waffenskins': typeof StudioWaffenskinsRoute
   '/about': typeof AboutIndexRoute
   '/games': typeof GamesIndexRoute
   '/studio': typeof StudioIndexRoute
@@ -197,6 +205,7 @@ export interface FileRoutesById {
   '/games/$gameId': typeof GamesGameIdRoute
   '/roster/$playerId': typeof RosterPlayerIdRoute
   '/studio/manga': typeof StudioMangaRouteWithChildren
+  '/studio/waffenskins': typeof StudioWaffenskinsRoute
   '/about/': typeof AboutIndexRoute
   '/games/': typeof GamesIndexRoute
   '/studio/': typeof StudioIndexRoute
@@ -222,6 +231,7 @@ export interface FileRouteTypes {
     | '/games/$gameId'
     | '/roster/$playerId'
     | '/studio/manga'
+    | '/studio/waffenskins'
     | '/about/'
     | '/games/'
     | '/studio/'
@@ -241,6 +251,7 @@ export interface FileRouteTypes {
     | '/about/partners'
     | '/games/$gameId'
     | '/roster/$playerId'
+    | '/studio/waffenskins'
     | '/about'
     | '/games'
     | '/studio'
@@ -264,6 +275,7 @@ export interface FileRouteTypes {
     | '/games/$gameId'
     | '/roster/$playerId'
     | '/studio/manga'
+    | '/studio/waffenskins'
     | '/about/'
     | '/games/'
     | '/studio/'
@@ -418,6 +430,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StudioMangaRouteImport
       parentRoute: typeof StudioRoute
     }
+    '/studio/waffenskins': {
+      id: '/studio/waffenskins'
+      path: '/waffenskins'
+      fullPath: '/studio/waffenskins'
+      preLoaderRoute: typeof StudioWaffenskinsRouteImport
+      parentRoute: typeof StudioRoute
+    }
     '/studio/manga/': {
       id: '/studio/manga/'
       path: '/'
@@ -492,11 +511,13 @@ const StudioMangaRouteWithChildren = StudioMangaRoute._addFileChildren(
 
 interface StudioRouteChildren {
   StudioMangaRoute: typeof StudioMangaRouteWithChildren
+  StudioWaffenskinsRoute: typeof StudioWaffenskinsRoute
   StudioIndexRoute: typeof StudioIndexRoute
 }
 
 const StudioRouteChildren: StudioRouteChildren = {
   StudioMangaRoute: StudioMangaRouteWithChildren,
+  StudioWaffenskinsRoute: StudioWaffenskinsRoute,
   StudioIndexRoute: StudioIndexRoute,
 }
 

@@ -81,6 +81,7 @@ const pages = [
   ["studio.html", copy.studio.title, "/studio"],
   ["studio/index.html", copy.studio.title, "/studio"],
   ["studio/manga/index.html", copy.studio.mangaTitle, "/studio/manga"],
+  ["studio/waffenskins/index.html", copy.studio.skinsTitle, "/studio/waffenskins"],
   ["404.html", copy.notFound.title, "/"],
 ];
 
