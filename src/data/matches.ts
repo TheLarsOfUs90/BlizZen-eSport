@@ -26,6 +26,8 @@ export type ClubMatch = {
   repeat?: "weekly";
   weekday?: number;
   time?: string;
+  /** First Berlin calendar day (`YYYY-MM-DD`) on which the series is no longer upcoming. */
+  until?: string;
 };
 
 function asL10n(value: unknown, max = 120): L10n | undefined {
@@ -53,6 +55,18 @@ function asCasters(value: unknown): { name: L10n; href: string }[] {
     if (list.length >= 6) break;
   }
   return list;
+}
+
+function asDay(value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const day = value.trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return undefined;
+  const year = Number(day.slice(0, 4));
+  const month = Number(day.slice(5, 7));
+  const date = Number(day.slice(8, 10));
+  const utc = new Date(Date.UTC(year, month - 1, date));
+  if (utc.getUTCFullYear() !== year || utc.getUTCMonth() !== month - 1 || utc.getUTCDate() !== date) return undefined;
+  return day;
 }
 
 function asWhen(value: unknown): L10n | undefined {
@@ -106,6 +120,7 @@ function asMatch(raw: unknown): ClubMatch | undefined {
       score = { us: pair.us, them: pair.them };
     }
   }
+  const until = asDay(rec.until);
   return {
     id,
     gameId,
@@ -125,6 +140,7 @@ function asMatch(raw: unknown): ClubMatch | undefined {
     repeat,
     weekday,
     time,
+    until,
   };
 }
 
