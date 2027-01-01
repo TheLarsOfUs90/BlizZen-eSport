@@ -6,8 +6,8 @@
       "href": "/studio/manga",
       "cover": "media/manga/cover.webp",
       "title": {
-        "de": "Off The Grid Fan-Manga",
-        "en": "Off The Grid fan manga"
+        "de": "OTG Fan Manga",
+        "en": "OTG Fan Manga"
       },
       "blurb": {
         "de": "Arc 1: The Voice on the Regen Line. Sechs Episoden.",
@@ -16,6 +16,22 @@
       "status": {
         "de": "Arc 1",
         "en": "Arc 1"
+      }
+    },
+    {
+      "id": "otg-skins",
+      "href": "/studio/waffenskins",
+      "title": {
+        "de": "OTG Fan Waffenskins",
+        "en": "OTG Fan Waffenskins"
+      },
+      "blurb": {
+        "de": "Inoffizielle Fan-Waffenskins. Die Galerie folgt.",
+        "en": "Unofficial fan weapon skins. The gallery follows."
+      },
+      "status": {
+        "de": "Folgt",
+        "en": "Soon"
       }
     }
   ],

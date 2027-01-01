@@ -4,7 +4,7 @@ import type { L10n } from "@/lib/prefs";
 
 export type StudioProject = {
   id: string;
-  href: "/studio/manga";
+  href: "/studio/manga" | "/studio/waffenskins";
   cover?: string;
   title: L10n;
   blurb: L10n;
@@ -57,13 +57,13 @@ export const studioProjects: StudioProject[] = (raw.projects ?? []).flatMap((ite
   const rec = item as Record<string, unknown>;
   const id = typeof rec.id === "string" ? rec.id.trim().toLowerCase() : "";
   if (!/^[a-z0-9][a-z0-9-]{0,62}$/.test(id)) return [];
-  if (rec.href !== "/studio/manga") return [];
+  if (rec.href !== "/studio/manga" && rec.href !== "/studio/waffenskins") return [];
   const title = l10n(rec.title, 80);
   if (!title.de || !title.en) return [];
   return [
     {
       id,
-      href: "/studio/manga" as const,
+      href: rec.href,
       cover: mediaPath(rec.cover),
       title,
       blurb: l10n(rec.blurb, 180),

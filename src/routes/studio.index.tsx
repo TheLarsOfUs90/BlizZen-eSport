@@ -28,7 +28,9 @@ function StudioPage() {
                         alt={tx(project.title, locale)}
                         className="absolute inset-0 h-full w-full object-cover object-top transition duration-300 group-hover:scale-[1.02]"
                       />
-                    ) : null}
+                    ) : (
+                      <div className="absolute inset-0 bg-panel-2" />
+                    )}
                     <div className="absolute inset-0 bg-gradient-to-t from-void via-void/35 to-transparent" />
                     <div className="absolute inset-0 flex flex-col justify-end p-5 sm:p-7">
                       <p className="kicker text-mist">{tx(project.status, locale)}</p>
@@ -39,13 +41,6 @@ function StudioPage() {
                 </Link>
               </li>
             ))}
-            <li className="grid min-h-64 place-items-center bg-void p-8 text-center sm:min-h-0">
-              <div>
-                <p className="kicker">{t.studio.soon}</p>
-                <h2 className="display mt-3 text-4xl sm:text-5xl">{t.studio.soonTitle}</h2>
-                <p className="mx-auto mt-4 max-w-sm text-sm text-mist">{t.studio.soonP}</p>
-              </div>
-            </li>
           </ul>
         </section>
       </SiteShell>
